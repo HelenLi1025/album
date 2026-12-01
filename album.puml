@@ -1,0 +1,47 @@
+@startuml
+class lwp.imagePanel {
+~ BufferedImage image
++ void setImage(File)
+# void paintComponent(Graphics)
+}
+class lwp.main {
++ {static} void main(String[])
+}
+class lwp.myWindow {
+- JComboBox<File> selectBox
+- JPanel selectPanel
+- JButton previousButton
+- JButton nextButton
+~ JSlider slider
+- imagePanel imagePanel
+- File[] imageFiles
+- int current
+~ int percent
+- void init()
+- void changeImage(int)
+- File getCatalogue()
+- void fileFilter(File)
+}
+class lwp.myWindow.selectListener {
++ void itemStateChanged(ItemEvent)
+}
+class lwp.myWindow.buttonListener {
++ void actionPerformed(ActionEvent)
+}
+class lwp.myWindow.Play {
+~ Player player
+~ String music
++ void run()
++ void play()
+}
+
+
+lwp.JPanel <|-- lwp.imagePanel
+lwp.JFrame <|-- lwp.myWindow
+lwp.myWindow +.. lwp.myWindow.selectListener
+lwp.ItemListener <|.. lwp.myWindow.selectListener
+lwp.myWindow +.. lwp.myWindow.buttonListener
+lwp.ActionListener <|.. lwp.myWindow.buttonListener
+lwp.myWindow +.. lwp.myWindow.Play
+lwp.Thread <|-- lwp.myWindow.Play
+@enduml
